@@ -21,6 +21,7 @@ A peer-to-peer textbook lending API for university students. Built to demonstrat
 
 # 1. Clone the repository
 git clone https://github.com/Sadia-Afzaal/DecodeLab_Campus_BookXchange_DB.git
+
 cd campus-bookxchange
 
 # 2. Install dependencies
