@@ -1,74 +1,95 @@
-# Campus BookXchange — Backend
+# Campus BookXchange — Backend API
 
-A peer-to-peer textbook lending API for university students. Built to demonstrate schema design, database integration, RESTful CRUD, and data integrity/security practices.
+A peer-to-peer textbook lending API for university students. Built to demonstrate **database integration, schema design, RESTful CRUD operations, and data security practices**.
 
-## Tech Stack
+## 🛠️ Tech Stack
 - Node.js + Express
 - MongoDB + Mongoose (ODM)
+- CORS, Morgan, Dotenv
 
-## Schema Design
+## 🗄️ Schema Design
 
-**User** — `name`, `email` (unique), `department`
-
-**Book** — `title`, `author`, `isbn`, `owner` (ref → User), `isAvailable`
-Compound unique index on `(owner, isbn)` prevents duplicate listings.
-
-**BorrowRequest** — `book` (ref → Book), `borrower` (ref → User), `status`, `borrowDate`, `returnDate`
-Acts as the junction table for the Book ↔ User many-to-many relationship.
+**User** — `name`, `email` (unique), `department`  
+**Book** — `title`, `author`, `isbn`, `owner` (ref: User), `isAvailable`  
+**BorrowRequest** — `book` (ref: Book), `borrower` (ref: User), `status`, `borrowDate`, `returnDate`
 
 ### Relationships
-- User → Book: one-to-many (a user owns many books)
-- User ↔ Book via BorrowRequest: many-to-many (a user borrows many books, a book is borrowed by many users over time)
+- User → Book: One-to-Many
+- User ↔ Book via BorrowRequest: Many-to-Many
 
-## Setup
+## 🚀 Setup Instructions
 
-```bash
+# 1. Clone the repository
+git clone https://github.com/Sadia-Afzaal/DecodeLab_Campus_BookXchange_DB.git
+cd campus-bookxchange
+
+# 2. Install dependencies
 npm install
-cp .env.example .env   # then set MONGO_URI
+
+# 3. Create .env file
+cp .env.example .env
+# Add your MongoDB URI in .env
+
+# 4. Start the server
 npm run dev
-```
 
-Server starts on `http://localhost:5000`. Health check: `GET /health`.
+Server runs on: `http://localhost:5000`  
+Health check: `GET /health` → `{"status":"ok"}`
 
-## API Reference
+## 🔐 Environment Variables (.env)
+
+PORT=5000
+MONGO_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/campus-bookxchange
+NODE_ENV=development
+
+## 📬 Postman Collection
+
+Import `postman-collection/Campus-BookXchange-Postman-Collection.json` into Postman to test all endpoints.
+
+## 📋 API Reference
 
 ### Users
 | Method | Route | Description |
-|---|---|---|
-| POST | /api/users | Create a user |
-| GET | /api/users | List all users |
-| GET | /api/users/:id | Get a single user |
-| PUT | /api/users/:id | Update a user |
-| DELETE | /api/users/:id | Delete a user |
-| GET | /api/users/:id/history | Books lent + books borrowed by this user |
+|--------|-------|-------------|
+| POST | `/api/users` | Create user |
+| GET | `/api/users` | Get all users |
+| GET | `/api/users/:id` | Get single user |
+| PUT | `/api/users/:id` | Update user |
+| DELETE | `/api/users/:id` | Delete user |
+| GET | `/api/users/:id/history` | Get borrow history |
 
 ### Books
 | Method | Route | Description |
-|---|---|---|
-| POST | /api/books | List a new book |
-| GET | /api/books | Get all books (`?available=true` to filter) |
-| GET | /api/books/:id | Get a single book |
-| PUT | /api/books/:id | Update a book |
-| DELETE | /api/books/:id | Remove a book |
+|--------|-------|-------------|
+| POST | `/api/books` | Create book |
+| GET | `/api/books` | Get all books |
+| GET | `/api/books?available=true` | Get available books |
+| GET | `/api/books/:id` | Get single book |
+| PUT | `/api/books/:id` | Update book |
+| DELETE | `/api/books/:id` | Delete book |
 
 ### Borrow Requests
 | Method | Route | Description |
-|---|---|---|
-| POST | /api/borrow-requests | Request to borrow a book |
-| GET | /api/borrow-requests | List requests (`?status=pending`) |
-| GET | /api/borrow-requests/:id | Get a single request |
-| PATCH | /api/borrow-requests/:id | Update status: `approved`, `rejected`, `returned` |
+|--------|-------|-------------|
+| POST | `/api/borrow-requests` | Create request |
+| GET | `/api/borrow-requests` | Get all requests |
+| GET | `/api/borrow-requests?status=pending` | Get pending |
+| GET | `/api/borrow-requests/:id` | Get single request |
+| PATCH | `/api/borrow-requests/:id` | Update status |
 
-## Data Integrity & Security
-- Schema-level validation: `required`, `unique`, `match` (email format), custom `returnDate > borrowDate` validator
-- Business-rule checks in controllers: book must be available before a request is approved, users cannot borrow their own books
-- All queries go through Mongoose's parameterized query builder — no raw string concatenation, eliminating injection risk
-- Centralized error handler normalizes Mongoose `ValidationError`, `CastError`, and duplicate-key (`11000`) errors into consistent JSON responses
+## 🔒 Data Integrity & Security
 
-## Sample Request
+- Schema-level validations: `required`, `unique`, email `match`, custom `returnDate > borrowDate`
+- Business rules: Book must be available, users can't borrow own books
+- **SQL Injection protection:** All queries use Mongoose parameterized queries (no raw string concatenation)
+- Centralized error handler for `ValidationError`, `CastError`, duplicate-key errors
 
-```bash
+## 💻 Sample Request
+
 curl -X POST http://localhost:5000/api/users \
   -H "Content-Type: application/json" \
   -d '{"name": "Sadia", "email": "sadia@uog.edu.pk", "department": "CS"}'
-```
+
+## 👩‍💻 Author
+
+**Sadia Afzaal** — Full Stack Developer Trainee @ DecodeLabs (Batch 2026)
