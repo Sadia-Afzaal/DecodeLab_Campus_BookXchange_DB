@@ -1,4 +1,4 @@
-# Campus BookXchange — Backend API
+# Campus BookXchange
 
 A peer-to-peer textbook lending API for university students. Built to demonstrate **database integration, schema design, RESTful CRUD operations, and data security practices**.
 
